@@ -10,7 +10,7 @@ import { buildAxiosRequestOptions as buildSharedAxiosRequestOptions } from '../.
 const BING_BASE_URL = 'https://cn.bing.com/search';
 const BING_HOME_URL = 'https://www.bing.com/?mkt=zh-CN';
 const BING_REGIONAL_HOSTS = new Set(['cn.bing.com', 'www.bing.com']);
-const BING_MAX_REGIONAL_REDIRECTS = 1;
+const BING_MAX_REGIONAL_REDIRECTS = 3;
 const BROWSER_USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const SEARCH_INPUT_SELECTORS = [
     'input[name="q"]',
