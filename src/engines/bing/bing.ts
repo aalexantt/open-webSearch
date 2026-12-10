@@ -7,7 +7,7 @@ import { parseBingSearchResults } from './parser.js';
 import { acquirePooledPlaywrightPage, getPlaywrightModuleSource, loadPlaywrightClient, openPlaywrightBrowser, retryOnBrowserCrash } from '../../utils/playwrightClient.js';
 import { buildAxiosRequestOptions as buildSharedAxiosRequestOptions } from '../../utils/httpRequest.js';
 
-const BING_BASE_URL = 'https://cn.bing.com/search';
+const BING_BASE_URL = process.env.BING_BASE_URL || 'https://cn.bing.com/search';
 const BING_HOME_URL = 'https://www.bing.com/?mkt=zh-CN';
 const BING_REGIONAL_HOSTS = new Set(['cn.bing.com', 'www.bing.com']);
 const BING_MAX_REGIONAL_REDIRECTS = 3;
@@ -84,8 +84,8 @@ export function shouldSuggestRemovingSiteOperator(query: string, error: unknown)
 function buildBingSearchUrl(query: string, pageNumber: number): string {
     const url = new URL(BING_BASE_URL);
     url.searchParams.set('q', query);
-    url.searchParams.set('setlang', 'zh-CN');
-    url.searchParams.set('ensearch', '0');
+    url.searchParams.set('setlang', process.env.BING_SETLANG || 'zh-CN');
+    url.searchParams.set('ensearch', process.env.BING_ENSEARCH || '0');
     url.searchParams.set('first', String(1 + pageNumber * 10));
     return url.toString();
 }
